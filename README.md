@@ -65,6 +65,10 @@ The application will be available at `http://localhost:5000`
    - Zalgo Text
    - Runic Script
 
+## Demo
+
+https://github.com/user-attachments/assets/06fd65d9-85fa-4dfa-bafa-66d7c7df1c95
+
 ## Contributing
 
 1. Fork the repository
