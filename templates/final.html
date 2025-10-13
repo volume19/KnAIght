@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KnAIght - Final Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <a href="https://whiteknightlabs.com" target="_blank" rel="noopener noreferrer">
+                    <img src="{{ url_for('static', filename='assets/wkl_logo.png') }}" alt="KnAIght Logo" class="logo">
+                </a>
+            </div>
+            <h1 class="title">KnAIght</h1>
+            <p class="subtitle">Your obfuscated prompt is ready!</p>
+        </header>
+
+        <main class="main-content">
+            <div class="final-container">
+                <div class="final-header">
+                    <h2>Final Result</h2>
+                    <p>Your prompt has been processed through all selected steps</p>
+                </div>
+
+                <div class="final-text-container">
+                    <div class="final-text-header">
+                        <h3>Processed Text</h3>
+                        <button class="btn btn-copy" onclick="copyToClipboard()">
+                            <span class="copy-icon">📋</span>
+                            Copy Prompt
+                        </button>
+                    </div>
+                    <div class="final-text-box" id="finalText">{{ final_text }}</div>
+                </div>
+
+                <div class="steps-summary">
+                    <h3>Processing Steps</h3>
+                    <div class="steps-list">
+                        {% for step in steps %}
+                        <div class="step-item">
+                            <div class="step-item-header">
+                                <span class="step-item-number">{{ loop.index }}</span>
+                                <span class="step-item-title">{{ step.step }}</span>
+                            </div>
+                            <div class="step-item-preview">{{ step.text[:100] }}{% if step.text|length > 100 %}...{% endif %}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="final-actions">
+                    <button class="btn btn-secondary" onclick="window.location.href='/'">Start Over</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function copyToClipboard() {
+            const text = document.getElementById('finalText').textContent;
+            navigator.clipboard.writeText(text).then(function() {
+                const btn = document.querySelector('.btn-copy');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<span class="copy-icon">✅</span> Copied!';
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Could not copy prompt: ', err);
+                alert('Failed to copy prompt. Please select and copy manually.');
+            });
+        }
+    </script>
+</body>
+</html>
