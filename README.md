@@ -13,7 +13,7 @@ A modern, scalable web application AI Prompt Obfuscator tool with the purpose of
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone https://github.com/WKL-Sec/KnAIght.git
 cd KnAIght
 ```
 
@@ -26,7 +26,7 @@ pip install -r requirements.txt
 
 4. Run the application:
 ```bash
-python app.py
+bash start.sh
 ```
 
 The application will be available at `http://localhost:5000`
