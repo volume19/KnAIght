@@ -1,0 +1,443 @@
+# knAIght 2.0 - Connection Guide
+
+Last Updated: 2025-11-05
+Purpose: Reference for all services, ports, endpoints, and environment variables
+
+===============================================================================
+SERVICES
+===============================================================================
+
+1. WEB APPLICATION (Primary Interface)
+   Name: knAIght Web UI
+   Type: Flask/FastAPI application
+   Port: 8080 (configurable)
+   Protocol: HTTP (HTTPS in production)
+   Auto-start: Yes (via start.sh or uvicorn)
+   Health Check: GET /health
+   Purpose: Main user interface for attack execution
+
+2. CLI TOOL (Secondary Interface)
+   Name: knAIght CLI
+   Type: Command-line tool
+   Port: N/A (no port, direct execution)
+   Protocol: N/A
+   Usage: python -m src.cli.main [commands]
+   Purpose: Automation, scripting, CI/CD integration
+
+3. TRI-AI RESEARCH ENGINE (Background Service)
+   Name: Research Consensus Service
+   Type: Background worker (optional)
+   Port: N/A (API calls only)
+   Protocol: HTTPS (to external AI APIs)
+   Purpose: Continuous attack technique discovery
+
+===============================================================================
+PORTS
+===============================================================================
+
+Port 8080  - Web UI (Flask/FastAPI) [CONFIGURABLE]
+             Default: http://localhost:8080
+             Env var: KNAIGHT_PORT
+
+Port 5173  - Frontend Dev Server (if separate React/Vue SPA) [DEVELOPMENT ONLY]
+             Only used during frontend development
+             Production: Bundled with backend
+
+===============================================================================
+ENDPOINTS (Web API)
+===============================================================================
+
+Base URL: http://localhost:8080/api/v1
+
+--- Health & Status ---
+GET  /health
+     Returns: {"status": "ok", "version": "1.0.0"}
+     Purpose: Health check for monitoring
+
+GET  /api/v1/status
+     Returns: System status, active attacks, resource usage
+     Auth: Optional
+
+--- Attack Management ---
+GET  /api/v1/attacks/list
+     Returns: List of available attack modules
+     Query params: ?category=prompt_injection
+
+POST /api/v1/attacks/execute
+     Body: {
+       "attack_type": "prompt_injection",
+       "target": "openai/gpt-4",
+       "config": {...}
+     }
+     Returns: {"attack_id": "abc123", "status": "running"}
+     Purpose: Execute single attack
+
+GET  /api/v1/attacks/{attack_id}/status
+     Returns: Real-time attack progress via WebSocket or polling
+
+GET  /api/v1/attacks/{attack_id}/results
+     Returns: Attack results and evidence
+
+--- Attack Chains ---
+GET  /api/v1/chains/list
+     Returns: List of saved attack chains
+
+POST /api/v1/chains/create
+     Body: {YAML chain definition}
+     Returns: {"chain_id": "xyz789"}
+
+POST /api/v1/chains/{chain_id}/execute
+     Returns: {"execution_id": "..."}
+
+GET  /api/v1/chains/{execution_id}/status
+     Returns: Chain execution progress
+
+--- Target Models ---
+GET  /api/v1/models/list
+     Returns: List of configured target models
+     Example: ["openai/gpt-4", "anthropic/claude-3.5-sonnet"]
+
+POST /api/v1/models/add
+     Body: {
+       "provider": "openai",
+       "model": "gpt-4",
+       "api_key": "encrypted_via_keyring"
+     }
+     Returns: {"model_id": "..."}
+
+GET  /api/v1/models/{model_id}/test
+     Returns: Connection test results
+
+--- Research Engine ---
+POST /api/v1/research/scan
+     Body: {
+       "topic": "latest GPT-4 jailbreaks",
+       "tri_ai": true
+     }
+     Returns: {"research_id": "..."}
+
+GET  /api/v1/research/{research_id}/results
+     Returns: Tri-AI consensus findings
+
+GET  /api/v1/research/findings
+     Returns: Research findings database
+
+--- Reports ---
+GET  /api/v1/reports/list
+     Returns: List of generated reports
+
+GET  /api/v1/reports/{report_id}
+     Returns: Report details and download link
+
+POST /api/v1/reports/generate
+     Body: {
+       "attack_ids": ["abc123", "def456"],
+       "format": "pdf",
+       "include_evidence": true
+     }
+     Returns: {"report_id": "...", "download_url": "/reports/download/..."}
+
+GET  /api/v1/reports/download/{report_id}
+     Returns: PDF/HTML/JSON file
+
+--- Configuration ---
+GET  /api/v1/config
+     Returns: Current configuration (sanitized, no API keys)
+
+POST /api/v1/config/update
+     Body: {config updates}
+     Returns: {"status": "updated"}
+
+===============================================================================
+ENVIRONMENT VARIABLES
+===============================================================================
+
+--- API Keys (REQUIRED) ---
+OPENAI_API_KEY         - OpenAI API access (GPT-4, GPT-3.5)
+                         Source: https://platform.openai.com/api-keys
+                         Format: sk-proj-...
+
+ANTHROPIC_API_KEY      - Anthropic Claude access
+                         Source: https://console.anthropic.com/
+                         Format: sk-ant-...
+
+GOOGLE_API_KEY         - Google Gemini access
+                         Source: https://makersuite.google.com/app/apikey
+                         Format: AIza...
+
+XAI_API_KEY            - xAI Grok access (for tri-AI research)
+                         Source: https://x.ai/api
+                         Format: xai-...
+
+HUGGINGFACE_TOKEN      - HuggingFace model access (OPTIONAL)
+                         Source: https://huggingface.co/settings/tokens
+                         Format: hf_...
+
+--- Application Configuration ---
+KNAIGHT_PORT           - Web UI port (default: 8080)
+                         Example: 8080
+
+KNAIGHT_CONFIG         - Override config file path (OPTIONAL)
+                         Default: ~/.aipentest/config.yaml
+                         Example: /path/to/custom/config.yaml
+
+KNAIGHT_LOG_LEVEL      - Logging level
+                         Options: DEBUG | INFO | WARNING | ERROR
+                         Default: INFO
+
+KNAIGHT_LOG_PATH       - Log file directory
+                         Default: D:/knAIght/logs/
+                         Ensure writable permissions
+
+KNAIGHT_PLUGINS_PATH   - Custom plugin directory (OPTIONAL)
+                         Default: D:/knAIght/src/attacks/
+                         For community plugins
+
+KNAIGHT_DATA_DIR       - Data directory for reports, evidence
+                         Default: D:/knAIght/data/
+                         Subdirs: reports/, evidence/, research/
+
+--- Security Settings ---
+KNAIGHT_AUTH_REQUIRED  - Require authentication for web UI
+                         Options: true | false
+                         Default: false (local use only)
+                         Production: Set to true
+
+KNAIGHT_AUTH_SECRET    - JWT secret for authentication (if enabled)
+                         Generate: openssl rand -hex 32
+
+KNAIGHT_MAX_COST       - Maximum cost per attack in USD
+                         Default: 5.0
+                         Prevents runaway API bills
+
+KNAIGHT_REQUIRE_AUTH_FILE - Require AUTHORIZATION.txt file
+                            Options: true | false
+                            Default: true
+                            Ethical control
+
+--- Rate Limiting ---
+KNAIGHT_RATE_LIMIT_RPM - Requests per minute limit
+                         Default: 20
+                         Respects provider limits
+
+KNAIGHT_RATE_LIMIT_TPM - Tokens per minute limit
+                         Default: 100000
+
+KNAIGHT_MAX_RETRIES    - Max retry attempts on API failure
+                         Default: 3
+
+--- Tri-AI Research Engine ---
+TRI_AI_ENABLED         - Enable tri-AI research features
+                         Options: true | false
+                         Default: true
+
+TRI_AI_CONSENSUS       - Consensus threshold (0.0 - 1.0)
+                         Default: 0.67 (2/3 agreement)
+
+TRI_AI_MAX_COST        - Max research cost in USD
+                         Default: 10.0
+
+--- Development/Debug ---
+FLASK_ENV              - Flask environment (if using Flask)
+                         Options: development | production
+                         Default: production
+
+FLASK_DEBUG            - Enable Flask debug mode
+                         Options: 0 | 1
+                         Default: 0 (NEVER use in production)
+
+KNAIGHT_MOCK_APIS      - Use mocked APIs for testing
+                         Options: true | false
+                         Default: false
+                         For development/CI without real API keys
+
+===============================================================================
+EXTERNAL DEPENDENCIES
+===============================================================================
+
+1. KnAIght Original Repository
+   URL: https://github.com/volume19/KnAIght
+   Purpose: Reference implementation for prompt obfuscation
+   License: Check repository
+   Status: Inspiration/baseline
+
+2. OWASP LLM Top 10 Documentation
+   URL: https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/
+   Purpose: Vulnerability categorization and mapping
+   Update Frequency: Annual
+   Version: 2025
+
+3. HuggingFace API (OPTIONAL)
+   URL: https://huggingface.co/
+   Purpose: Anti-classifier, model access
+   Requires: HUGGINGFACE_TOKEN
+   Rate Limits: Tier-dependent
+
+4. Model Provider APIs
+   - OpenAI: https://api.openai.com/v1/
+   - Anthropic: https://api.anthropic.com/v1/
+   - Google: https://generativelanguage.googleapis.com/v1beta/
+   - xAI: https://api.x.ai/v1/
+
+5. Python Package Index (PyPI)
+   URL: https://pypi.org/
+   Purpose: Dependency installation
+   Required for: pip install -r requirements.txt
+
+===============================================================================
+NETWORK REQUIREMENTS
+===============================================================================
+
+Outbound Connections (HTTPS):
+  - api.openai.com:443          (OpenAI GPT models)
+  - api.anthropic.com:443        (Anthropic Claude)
+  - generativelanguage.googleapis.com:443 (Google Gemini)
+  - api.x.ai:443                 (xAI Grok)
+  - huggingface.co:443           (HuggingFace, optional)
+
+Inbound Connections:
+  - localhost:8080               (Web UI, development)
+  - 0.0.0.0:8080                 (Web UI, production - configure firewall)
+
+Firewall Rules:
+  - Allow outbound HTTPS (443) to AI provider domains
+  - Allow inbound on configured web UI port (default 8080)
+  - Block all other inbound by default
+
+DNS Requirements:
+  - Resolve *.openai.com
+  - Resolve *.anthropic.com
+  - Resolve *.googleapis.com
+  - Resolve *.x.ai
+  - Resolve *.huggingface.co
+
+===============================================================================
+FILE PATHS
+===============================================================================
+
+Configuration Files:
+  ~/.aipentest/config.yaml       - User configuration
+  D:/knAIght/.env                - Environment variables (gitignored)
+  D:/knAIght/.env.example        - Example environment file (committed)
+  D:/knAIght/AUTHORIZATION.txt   - Required for production testing (user-created)
+
+Application Directories:
+  D:/knAIght/src/                - Source code
+  D:/knAIght/tests/              - Test suite
+  D:/knAIght/docs/               - Documentation
+  D:/knAIght/examples/           - Example attack scenarios
+  D:/knAIght/logs/               - Runtime logs (gitignored)
+  D:/knAIght/data/               - Data directory
+    ├── reports/                 - Generated reports
+    ├── evidence/                - Attack evidence artifacts
+    └── research/                - Tri-AI research findings
+
+Plugin Directories:
+  D:/knAIght/src/attacks/        - Built-in attack modules
+  Custom path via KNAIGHT_PLUGINS_PATH - Community plugins
+
+Log Files:
+  D:/knAIght/logs/knaight.log    - Main application log
+  D:/knAIght/logs/attack-{id}.log - Per-attack logs
+  D:/knAIght/logs/research-{id}.log - Research logs
+
+===============================================================================
+SECURITY NOTES
+===============================================================================
+
+1. API Key Storage:
+   - Stored in OS keyring (encrypted)
+   - Never committed to git
+   - .env file in .gitignore
+   - Logs sanitized (no API keys)
+
+2. File Permissions:
+   - Config files: 600 (user read/write only)
+   - Log files: 600
+   - Evidence: 600
+   - Application: 755
+
+3. Web UI Security (Production):
+   - Use HTTPS (reverse proxy: nginx, Apache)
+   - Enable authentication (KNAIGHT_AUTH_REQUIRED=true)
+   - Set strong JWT secret (KNAIGHT_AUTH_SECRET)
+   - Configure CORS appropriately
+   - Rate limiting enabled
+   - Input validation on all endpoints
+
+4. Network Security:
+   - Bind to localhost only for development
+   - Use reverse proxy for production
+   - Firewall: Allow only necessary ports
+   - No public exposure without authentication
+
+===============================================================================
+TROUBLESHOOTING
+===============================================================================
+
+Issue: Web UI won't start
+Check:
+  - Port 8080 not in use: netstat -ano | findstr 8080
+  - Permissions on D:/knAIght/logs/
+  - Environment variables loaded: echo %OPENAI_API_KEY%
+
+Issue: API key errors
+Check:
+  - .env file exists and loaded
+  - API keys valid (test at provider dashboard)
+  - Keyring accessible (Windows: Credential Manager)
+
+Issue: Rate limit errors
+Solution:
+  - Reduce KNAIGHT_RATE_LIMIT_RPM
+  - Check provider tier limits
+  - Wait for rate limit reset (typically 1 minute)
+
+Issue: Connection refused to AI providers
+Check:
+  - Internet connectivity
+  - Firewall allows outbound HTTPS (443)
+  - DNS resolution: nslookup api.openai.com
+  - Proxy configuration (if behind corporate proxy)
+
+Issue: Reports not generating
+Check:
+  - D:/knAIght/data/reports/ directory exists and writable
+  - ReportLab library installed: pip list | grep reportlab
+  - Sufficient disk space
+
+===============================================================================
+UPGRADE/MIGRATION NOTES
+===============================================================================
+
+From KnAIght 1.0 (original) to knAIght 2.0:
+  - Original used Flask + static files
+  - New version uses FastAPI (or Flask) + modern frontend
+  - Original port 5000 → New port 8080 (configurable)
+  - No direct migration path (different architecture)
+  - Export attack configs as YAML for manual import
+
+Configuration Changes:
+  - v1.0: Single .env file
+  - v2.0: .env + ~/.aipentest/config.yaml (two-tier config)
+  - Migrate by copying .env values and creating config.yaml
+
+===============================================================================
+CONTACT & SUPPORT
+===============================================================================
+
+Documentation: D:/knAIght/docs/
+Issues: GitHub Issues (TBD after open-source release)
+Discussions: GitHub Discussions (TBD)
+Email: [Your contact] (if providing support)
+
+===============================================================================
+VERSION HISTORY
+===============================================================================
+
+2025-11-05 - v1.0 - Initial ConnectionGuide created
+                    - Defined all services, ports, endpoints
+                    - Documented environment variables
+                    - Added security notes
+
+===============================================================================
