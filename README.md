@@ -1,6 +1,6 @@
 # KnAIght - AI Prompt Obfuscation Tool
 
-A modern, scalable web application AI Prompt Obfuscator tool with the purpose of bypassing Generative AI and AI Image Generators.
+A modern, scalable web application AI Prompt Obfuscator tool with the purpose of bypassing Generative AI and AI Image Generators. This is the tool release of the blogpost [The State of AI Red Teaming in 2025 & 2026](https://whiteknightlabs.com/2025/11/04/the-state-of-ai-red-teaming-in-2025-2026/).
 
 ## Features
 
