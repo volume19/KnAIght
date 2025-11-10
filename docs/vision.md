@@ -1,15 +1,18 @@
-# knAIght 2.0 - Project Vision
+# NebulAI - Project Vision
 
-**Project:** AI/LLM Pentesting Toolkit (Enhanced from KnAIght)
+🌌 **Mapping and Securing the AI Cosmos**
+
+**Project:** AI/LLM Security Testing Platform (Evolved from KnAIght)
 **Version:** 2.0
 **Date:** November 5, 2025
 **Status:** Planning → Development
+**Domain:** complicit.ai
 
 ---
 
 ## Objective
 
-Build a comprehensive, modern AI/LLM pentesting toolkit that covers the top 8 AI security attack vectors (OWASP LLM Top 10 2025), with tri-AI research integration, multi-model support, and robust testing capabilities—transforming the original KnAIght's single-vector prompt injection focus into a Swiss Army knife for AI security professionals.
+Build a comprehensive, modern AI/LLM security testing platform that covers the top 8 AI attack vectors (OWASP LLM Top 10 2025), with tri-AI research integration, multi-model support, and robust testing capabilities—transforming the original KnAIght's single-vector prompt injection focus into a deep space probe for discovering vulnerabilities in uncharted AI territory.
 
 ---
 

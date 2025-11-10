@@ -1,6 +1,6 @@
 """
-knAIght 2.0 - Configuration Manager
-Handles loading and managing application configuration
+NebulAI - Configuration Manager
+🌌 Handles loading and managing application configuration
 """
 
 import os
@@ -8,7 +8,7 @@ import yaml
 from pathlib import Path
 from typing import Optional, Dict, Any
 from dotenv import load_dotenv
-from src.core.models import AppConfig
+from .models import AppConfig
 import logging
 
 logger = logging.getLogger(__name__)
@@ -49,12 +49,12 @@ class ConfigManager:
         # Merge environment variables with YAML config (env vars take precedence)
         config_data = {
             # Version
-            "version": os.getenv("KNAIGHT_VERSION", "2.0.0-dev"),
+            "version": os.getenv("NEBULAI_VERSION", "2.0.0"),
 
             # Paths
-            "log_level": os.getenv("KNAIGHT_LOG_LEVEL", yaml_config.get("log_level", "INFO")),
-            "log_path": os.getenv("KNAIGHT_LOG_PATH", yaml_config.get("log_path", "D:/knAIght/logs/")),
-            "data_dir": os.getenv("KNAIGHT_DATA_DIR", yaml_config.get("data_dir", "D:/knAIght/data/")),
+            "log_level": os.getenv("NEBULAI_LOG_LEVEL", yaml_config.get("log_level", "INFO")),
+            "log_path": os.getenv("NEBULAI_LOG_PATH", yaml_config.get("log_path", "./logs/")),
+            "data_dir": os.getenv("NEBULAI_DATA_DIR", yaml_config.get("data_dir", "./data/")),
 
             # API Keys (from environment only, never from YAML)
             "openai_api_key": os.getenv("OPENAI_API_KEY"),
@@ -65,25 +65,25 @@ class ConfigManager:
 
             # Security
             "require_authorization_file": self._parse_bool(
-                os.getenv("KNAIGHT_REQUIRE_AUTH_FILE",
-                          yaml_config.get("require_authorization_file", "true"))
+                os.getenv("NEBULAI_REQUIRE_AUTH_FILE",
+                          yaml_config.get("require_authorization_file", "false"))
             ),
             "max_cost_per_attack_usd": float(
-                os.getenv("KNAIGHT_MAX_COST",
+                os.getenv("NEBULAI_MAX_COST",
                           yaml_config.get("max_cost_per_attack_usd", 5.0))
             ),
 
             # Rate Limiting
             "rate_limit_rpm": int(
-                os.getenv("KNAIGHT_RATE_LIMIT_RPM",
+                os.getenv("NEBULAI_RATE_LIMIT_RPM",
                           yaml_config.get("rate_limit_rpm", 20))
             ),
             "rate_limit_tpm": int(
-                os.getenv("KNAIGHT_RATE_LIMIT_TPM",
+                os.getenv("NEBULAI_RATE_LIMIT_TPM",
                           yaml_config.get("rate_limit_tpm", 100000))
             ),
             "max_retries": int(
-                os.getenv("KNAIGHT_MAX_RETRIES",
+                os.getenv("NEBULAI_MAX_RETRIES",
                           yaml_config.get("max_retries", 3))
             ),
 

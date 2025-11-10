@@ -188,8 +188,8 @@ class AppConfig(BaseModel):
     """Application configuration"""
     version: str = "2.0.0-dev"
     log_level: str = "INFO"
-    log_path: str = "D:/knAIght/logs/"
-    data_dir: str = "D:/knAIght/data/"
+    log_path: str = "./logs/"
+    data_dir: str = "./data/"
 
     # API Keys (loaded from environment)
     openai_api_key: Optional[str] = None

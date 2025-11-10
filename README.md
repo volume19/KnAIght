@@ -1,21 +1,21 @@
-# knAIght 2.0 - AI/LLM Pentesting Toolkit
+# NebulAI - AI/LLM Security Testing Platform
 
-**A comprehensive, modern web application for pentesting AI and LLM systems**
+**🌌 Mapping and Securing the AI Cosmos**
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![OWASP](https://img.shields.io/badge/OWASP-LLM%20Top%2010%202025-orange.svg)](https://genai.owasp.org/)
-[![Status](https://img.shields.io/badge/status-in%20development-yellow.svg)]()
+[![License](https://img.shields.io/badge/license-MIT-00F6FF.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10+-4D089A.svg)](https://www.python.org/downloads/)
+[![OWASP](https://img.shields.io/badge/OWASP-LLM%20Top%2010%202025-FFD700.svg)](https://genai.owasp.org/)
+[![Status](https://img.shields.io/badge/status-in%20development-E5007A.svg)]()
 
 ---
 
 ## Overview
 
-**knAIght 2.0** transforms the original KnAIght prompt obfuscation tool into a comprehensive AI security pentesting platform. It combines a modern web interface with 8 attack vectors, multi-model support, and a tri-AI research engine to become the Swiss Army knife for AI/LLM security professionals.
+**NebulAI** is a comprehensive AI security testing platform - a deep space probe discovering vulnerabilities in uncharted AI territory. It combines a modern web interface with 8 attack vectors, multi-model support, and a tri-AI research engine to provide total orbital coverage of your AI models and systems.
 
 ### Key Features
 
-🎯 **8 Attack Vectors** - Comprehensive OWASP LLM Top 10 2025 coverage
+🔭 **8 Attack Vectors** - Comprehensive OWASP LLM Top 10 2025 coverage
 - Prompt Injection (Direct & Indirect)
 - Jailbreaking (DAN, STAN, Policy Puppetry)
 - Model Extraction (API Cloning, Knowledge Distillation)
@@ -25,19 +25,19 @@
 - Backdoor Detection (Trigger Testing)
 - API Abuse (Rate Limiting, Cost Exploitation)
 
-🌐 **Modern Web Interface** - User-friendly attack execution and visualization
+🌌 **Modern Web Interface** - User-friendly attack execution and visualization
 
-🤖 **Tri-AI Research Engine** - Gemini 2.5 Pro + GPT-4 Turbo + Grok-4 consensus system
+🛰️ **Tri-AI Research Engine** - Gemini 2.5 Pro + GPT-4 Turbo + Grok-4 consensus system
 
-🎭 **Multi-Model Support** - OpenAI, Anthropic, Google, HuggingFace, Ollama, Custom APIs
+🪐 **Multi-Model Support** - OpenAI, Anthropic, Google, HuggingFace, Ollama, Custom APIs
 
-📊 **Automated Reporting** - PDF/HTML/JSON reports with OWASP mapping
+✨ **Automated Reporting** - PDF/HTML/JSON reports with OWASP mapping
 
-🔗 **Attack Chains** - Combine multiple tactics for sophisticated pentesting
+🌠 **Attack Chains** - Combine multiple tactics for sophisticated pentesting
 
-🔌 **Plugin Architecture** - Extensible with custom attack modules
+🚀 **Plugin Architecture** - Extensible with custom attack modules
 
-🛡️ **Ethical Controls** - Authorization requirements, cost limits, rate limiting
+⭐ **Ethical Controls** - Authorization requirements, cost limits, rate limiting
 
 ---
 
@@ -65,8 +65,10 @@
 
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/knAIght.git
-cd knAIght
+git clone https://github.com/yourusername/nebulai.git
+cd nebulai
+
+# Or visit: https://complicit.ai
 
 # Install dependencies
 pip install -r requirements.txt
@@ -398,6 +400,6 @@ Always obtain written authorization before testing any system you do not own.
 
 ---
 
-**Built with ❤️ for the AI security community**
+**✨ For the explorers and guardians of the AI universe ✨**
 
-**Powered by:** Tri-AI Research Engine (Gemini 2.5 Pro + GPT-4 Turbo + Grok-4)
+**🛰️ Powered by:** Tri-AI Research Engine (Gemini 2.5 Pro + GPT-4 Turbo + Grok-4)

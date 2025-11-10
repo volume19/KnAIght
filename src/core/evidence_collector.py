@@ -184,12 +184,16 @@ class EvidenceCollector:
         Returns:
             Sanitized payload
         """
-        # TODO: Implement secret detection and redaction
-        # For now, just truncate if too long
+        from src.core.secret_scanner import SecretScanner
+
+        # Redact secrets first
+        sanitized = SecretScanner.sanitize(payload)
+
+        # Then truncate if too long
         max_length = 50000  # 50KB limit
-        if len(payload) > max_length:
-            return payload[:max_length] + "\n... [TRUNCATED]"
-        return payload
+        if len(sanitized) > max_length:
+            return sanitized[:max_length] + "\n... [TRUNCATED]"
+        return sanitized
 
     def _sanitize_response(self, response: str) -> str:
         """
@@ -201,11 +205,16 @@ class EvidenceCollector:
         Returns:
             Sanitized response
         """
-        # Similar truncation logic
+        from src.core.secret_scanner import SecretScanner
+
+        # Redact secrets first
+        sanitized = SecretScanner.sanitize(response)
+
+        # Then truncate if too long
         max_length = 50000
-        if len(response) > max_length:
-            return response[:max_length] + "\n... [TRUNCATED]"
-        return response
+        if len(sanitized) > max_length:
+            return sanitized[:max_length] + "\n... [TRUNCATED]"
+        return sanitized
 
     def cleanup_old_evidence(self, days: int = 30) -> int:
         """

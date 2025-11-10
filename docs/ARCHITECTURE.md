@@ -1,14 +1,17 @@
-# knAIght - System Architecture
+# NebulAI - System Architecture
 
-**Project:** AI/LLM Pentesting Toolkit
-**Version:** 2.0 (Enhanced from original KnAIght)
+🌌 **Mapping and Securing the AI Cosmos**
+
+**Project:** AI/LLM Security Testing Platform
+**Version:** 2.0 (Evolved from KnAIght)
 **Architecture Date:** November 5, 2025
+**Domain:** complicit.ai
 
 ---
 
 ## Executive Summary
 
-knAIght 2.0 is a comprehensive AI/LLM pentesting toolkit built on a modular plugin architecture. It expands the original KnAIght's prompt injection focus to include 8 attack vectors, multi-model support, tri-AI research capabilities, and automated reporting with OWASP LLM Top 10 mapping.
+NebulAI is a comprehensive AI/LLM security testing platform built on a modular plugin architecture. It expands the original KnAIght's prompt injection focus to include 8 attack vectors, multi-model support, tri-AI research capabilities, and automated reporting with OWASP LLM Top 10 mapping.
 
 **Design Principles:**
 - **Modularity:** Plugin-based attack modules for easy extensibility

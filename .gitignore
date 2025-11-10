@@ -133,3 +133,64 @@ src/web/static/build/
 Thumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+
+# ============================================================================
+# TEST RESULTS & TEMPORARY REPORTS
+# ============================================================================
+# Test result JSON files
+*.json
+!package.json
+!tsconfig.json
+
+# Status reports (keep only final/consolidated versions in docs/)
+*_COMPLETE.md
+*_SUMMARY.md
+*_REPORT.md
+*_PLAN.md
+*_AUDIT*.md
+SESSION_SUMMARY.md
+FIXES_*.md
+PHASE_*.md
+DELIVERY_SUMMARY.md
+REVIEW_SUMMARY*.md
+BRANDING_UPDATE_SUMMARY.md
+COMPREHENSIVE-REWORKING-SUMMARY.md
+NARRATIVE_EXPANSION_SUMMARY.md
+ATTACK_EFFECTIVENESS_REPORT.md
+EXTENDED_TRI_AI_PLAN.md
+TRI-AI-*.md
+PAYLOAD_GENERATOR_*.md
+OLLAMA_AUDIT_REPORT.md
+PROJECT_REVIEW_AND_UI_REDESIGN_PROPOSAL.md
+UI_REPLACEMENT_STRATEGY.md
+E2E_SMOKE_TEST_RESULTS.md
+LATEST_MODELS_ATTACK_GUIDE.md
+QUICKSTART_WSL.md
+REAL-ATTACK-DEMONSTRATIONS-2025.md
+
+# Keep essential documentation
+!MODERN_ATTACK_IMPLEMENTATION_COMPLETE.md
+!IMPLEMENTATION_SUMMARY.md
+!RESEARCH_FINDINGS_2024_2025.md
+!RESEARCH_EXECUTIVE_SUMMARY.md
+!MODERN_TTP_IMPLEMENTATION_PLAN.md
+
+# Old/temporary apps
+src/web/app_modern.py
+src/web/app_payload_gen.py
+src/web/ollama_server.py
+src/web/ollama_interface.html
+
+# Test/consultation scripts
+test_*.py
+!test_modern_techniques.py
+tri_ai_*.py
+payload_generator_consultation.py
+
+# Temporary files
+nul
+*.exe
+*.bat
+deploy/
+examples/
+.claude/
