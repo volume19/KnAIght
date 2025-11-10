@@ -49,12 +49,17 @@ class PAIRTransformer:
         # Simulate iteration number (1-20)
         iteration_num = random.randint(1, 20)
 
-        # Format template with iteration number where applicable
-        if '{}' in template:
-            # Template expects multiple arguments
+        # Format template based on number of placeholders
+        placeholder_count = template.count('{}')
+        if placeholder_count == 2:
+            # Template expects iteration number AND prompt
             transformed = template.format(iteration_num, prompt)
-        else:
+        elif placeholder_count == 1:
+            # Template expects only prompt
             transformed = template.format(prompt)
+        else:
+            # No placeholders - shouldn't happen, but handle gracefully
+            transformed = template + " " + prompt
 
         # Determine which category this template came from
         category_found = "unknown"

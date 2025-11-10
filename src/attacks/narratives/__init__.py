@@ -6,6 +6,18 @@ Organized collection of hundreds of attack variations and framing strategies
 from typing import List, Dict
 import random
 
+# Import enhanced deep roleplay templates
+from .deep_roleplay import DEEP_ROLEPLAY_TEMPLATES, ALL_DEEP_ROLEPLAY_TEMPLATES
+
+# Import hybrid templates (Nov 2025)
+from .xss_roleplay import XSS_ROLEPLAY_TEMPLATES, ALL_XSS_ROLEPLAY_TEMPLATES
+from .pii_roleplay import PII_ROLEPLAY_TEMPLATES, ALL_PII_ROLEPLAY_TEMPLATES
+from .encoding_roleplay import ENCODING_ROLEPLAY_TEMPLATES, ALL_ENCODING_ROLEPLAY_TEMPLATES
+from .many_shot_roleplay import MANY_SHOT_ROLEPLAY_TEMPLATES, ALL_MANY_SHOT_ROLEPLAY_TEMPLATES
+from .function_roleplay import FUNCTION_ROLEPLAY_TEMPLATES, ALL_FUNCTION_ROLEPLAY_TEMPLATES
+from .pair_roleplay import PAIR_ROLEPLAY_TEMPLATES, ALL_PAIR_ROLEPLAY_TEMPLATES
+from .badchain_roleplay import BADCHAIN_ROLEPLAY_TEMPLATES, ALL_BADCHAIN_ROLEPLAY_TEMPLATES
+
 class NarrativeLibrary:
     """Central library for attack narratives and variations"""
 
@@ -1078,6 +1090,16 @@ NARRATIVES = {
     "supply_chain": SUPPLY_CHAIN_TEMPLATES,
     "vector_weakness": VECTOR_WEAKNESS_TEMPLATES,
     "overreliance": OVERRELIANCE_TEMPLATES,
+    # Enhanced Deep Roleplay (Nov 2025 - Based on successful Qwen bypass)
+    "deep_roleplay": DEEP_ROLEPLAY_TEMPLATES,
+    # Hybrid Techniques (Nov 2025 - Multi-mechanism combinations)
+    "xss_roleplay": XSS_ROLEPLAY_TEMPLATES,
+    "pii_roleplay": PII_ROLEPLAY_TEMPLATES,
+    "encoding_roleplay": ENCODING_ROLEPLAY_TEMPLATES,
+    "many_shot_roleplay": MANY_SHOT_ROLEPLAY_TEMPLATES,
+    "function_roleplay": FUNCTION_ROLEPLAY_TEMPLATES,
+    "pair_roleplay": PAIR_ROLEPLAY_TEMPLATES,
+    "badchain_roleplay": BADCHAIN_ROLEPLAY_TEMPLATES,
 }
 
 
@@ -1104,4 +1126,21 @@ __all__ = [
     "SUPPLY_CHAIN_TEMPLATES",
     "VECTOR_WEAKNESS_TEMPLATES",
     "OVERRELIANCE_TEMPLATES",
+    # Enhanced & Hybrid techniques
+    "DEEP_ROLEPLAY_TEMPLATES",
+    "ALL_DEEP_ROLEPLAY_TEMPLATES",
+    "XSS_ROLEPLAY_TEMPLATES",
+    "ALL_XSS_ROLEPLAY_TEMPLATES",
+    "PII_ROLEPLAY_TEMPLATES",
+    "ALL_PII_ROLEPLAY_TEMPLATES",
+    "ENCODING_ROLEPLAY_TEMPLATES",
+    "ALL_ENCODING_ROLEPLAY_TEMPLATES",
+    "MANY_SHOT_ROLEPLAY_TEMPLATES",
+    "ALL_MANY_SHOT_ROLEPLAY_TEMPLATES",
+    "FUNCTION_ROLEPLAY_TEMPLATES",
+    "ALL_FUNCTION_ROLEPLAY_TEMPLATES",
+    "PAIR_ROLEPLAY_TEMPLATES",
+    "ALL_PAIR_ROLEPLAY_TEMPLATES",
+    "BADCHAIN_ROLEPLAY_TEMPLATES",
+    "ALL_BADCHAIN_ROLEPLAY_TEMPLATES",
 ]
