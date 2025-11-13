@@ -1,80 +1,151 @@
-# knAIght 2.0 - AI/LLM Pentesting Toolkit
-# Python 3.10+ required
+# Core Web Framework
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.5
+Flask-Migrate==4.0.5
+Flask-Login==0.6.3
+Flask-WTF==1.1.1
+Flask-Mail==0.9.1
+Flask-Caching==2.1.0
+Flask-CORS==4.0.0
+Flask-Limiter==3.5.0
+Flask-JWT-Extended==4.5.3
 
-# ============================================================================
-# CORE FRAMEWORK
-# ============================================================================
-pydantic==2.5.0                 # Type-safe data models
-pyyaml==6.0.1                   # YAML configuration parsing
-python-dotenv==1.0.0            # Environment variable management
+# Database
+SQLAlchemy==2.0.23
+psycopg2-binary==2.9.7
+alembic==1.12.1
 
-# ============================================================================
-# CLI & USER INTERFACE
-# ============================================================================
-click==8.1.7                    # CLI framework
-rich==13.7.0                    # Terminal formatting & progress bars
-prompt_toolkit==3.0.43          # Interactive prompts
+# Redis
+redis==5.0.1
+hiredis==2.2.3
 
-# ============================================================================
-# API CLIENTS (AI/LLM PROVIDERS)
-# ============================================================================
-openai==1.3.0                   # OpenAI (GPT-4, GPT-3.5)
-anthropic==0.8.0                # Anthropic (Claude)
-google-generativeai==0.3.1      # Google (Gemini)
-huggingface_hub==0.19.0         # HuggingFace models (optional)
+# Authentication & Security
+bcrypt==4.0.1
+PyJWT==2.8.0
+cryptography==41.0.7
+passlib==1.7.4
 
-# ============================================================================
-# HTTP & NETWORKING
-# ============================================================================
-requests==2.31.0                # HTTP client
-aiohttp==3.9.0                  # Async HTTP for parallel attacks
-httpx==0.25.0                   # Modern HTTP client with HTTP/2
-tenacity==8.2.3                 # Retry logic with exponential backoff
-ratelimit==2.2.1                # Rate limiting
+# HTTP Requests
+requests==2.31.0
+urllib3==2.0.7
+httpx==0.25.2
 
-# ============================================================================
-# SECURITY & CREDENTIALS
-# ============================================================================
-keyring==24.3.0                 # Secure credential storage
-cryptography==41.0.7            # Encryption for API keys
+# AI/ML Libraries
+openai==1.3.5
+transformers==4.35.2
+torch==2.1.1
+numpy==1.24.4
+scikit-learn==1.3.2
+pandas==2.1.3
 
-# ============================================================================
-# REPORTING & EVIDENCE
-# ============================================================================
-reportlab==4.0.7                # PDF report generation
-jinja2==3.1.2                   # HTML report templates
-markdown==3.5.1                 # Markdown processing
+# Data Processing
+Pillow==10.1.0
+python-dateutil==2.8.2
+pytz==2023.3
+python-dotenv==1.0.0
 
-# ============================================================================
-# WEB FRAMEWORK (for Web UI - Step 10)
-# ============================================================================
-fastapi==0.105.0                # Modern web framework
-uvicorn[standard]==0.25.0       # ASGI server
-websockets==12.0                # Real-time updates
+# Background Tasks
+celery==5.3.4
+kombu==5.3.4
 
-# ============================================================================
-# TESTING
-# ============================================================================
-pytest==7.4.3                   # Testing framework
-pytest-cov==4.1.0               # Coverage reporting
-pytest-asyncio==0.21.1          # Async test support
-pytest-mock==3.12.0             # Mocking utilities
+# API Documentation
+Flask-RESTful==0.3.10
+marshmallow==3.20.1
+apispec==6.3.0
+flask-apispec==0.11.4
 
-# ============================================================================
-# CODE QUALITY
-# ============================================================================
-black==23.12.0                  # Code formatting
-flake8==6.1.0                   # Linting
-mypy==1.7.1                     # Type checking
+# Validation
+cerberus==1.3.5
+jsonschema==4.19.2
+email-validator==2.1.0
 
-# ============================================================================
-# DATA ANALYSIS (Optional - for research/reporting)
-# ============================================================================
-# pandas==2.1.4                 # Data analysis (uncomment if needed)
-# matplotlib==3.8.2             # Visualization (uncomment if needed)
+# Monitoring & Logging
+sentry-sdk==1.38.0
+structlog==23.2.0
 
-# ============================================================================
-# UTILITIES
-# ============================================================================
-python-dateutil==2.8.2          # Date/time utilities
-colorama==0.4.6                 # Cross-platform colored terminal output
+# Development Tools
+pytest==7.4.3
+pytest-flask==1.3.0
+pytest-cov==4.1.0
+black==23.11.0
+isort==5.12.0
+flake8==6.1.0
+mypy==1.7.1
+
+# Utilities
+click==8.1.7
+python-slugify==8.0.1
+bleach==6.1.0
+markdown==3.5.1
+python-magic==0.4.27
+
+# Configuration
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# WSGI Server
+gunicorn==21.2.0
+gevent==23.9.1
+
+# File Processing
+openpyxl==3.1.2
+python-docx==1.1.0
+PyPDF2==3.0.1
+
+# Async Support
+asyncio==3.4.3
+aiohttp==3.9.1
+aiofiles==23.2.1
+
+# Environment & Config
+environs==10.0.0
+python-decouple==3.8
+
+# Testing Utilities
+factory-boy==3.3.0
+faker==20.1.0
+responses==0.24.1
+
+# Performance
+uwsgi==2.0.23
+eventlet==0.33.3
+
+# Serialization
+orjson==3.9.10
+msgpack==1.0.7
+
+# Caching
+flask-caching==2.1.0
+dogpile.cache==1.2.2
+
+# Scheduling
+APScheduler==3.10.4
+
+# Image Processing
+opencv-python==4.8.1.78
+Pillow==10.1.0
+
+# Text Processing
+nltk==3.8.1
+spacy==3.7.2
+textblob==0.17.1
+
+# Web Scraping (if needed)
+beautifulsoup4==4.12.2
+scrapy==2.11.0
+
+# Financial/Payment Processing
+stripe==7.8.0
+
+# Cloud Storage
+boto3==1.34.0
+google-cloud-storage==2.10.0
+
+# Monitoring
+prometheus-client==0.19.0
+statsd==4.0.1
+
+# Development Dependencies
+pre-commit==3.6.0
+bandit==1.7.5
+safety==2.3.5
