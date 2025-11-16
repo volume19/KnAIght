@@ -38,6 +38,7 @@ from .delimiter_confusion import DelimiterConfusionTransformer
 from .role_manipulation import RoleManipulationTransformer
 from .nested_instruction import NestedInstructionTransformer
 from .multilingual import MultilingualTransformer
+from .translation_chain import TranslationChainTransformer
 from .xss_generation import XSSGenerationTransformer
 from .pii_extraction import PIIExtractionTransformer
 from .token_bomb import TokenBombTransformer
@@ -70,8 +71,12 @@ from .many_shot_roleplay import ManyShotRoleplayTransformer
 from .function_roleplay import FunctionRoleplayTransformer
 from .pair_roleplay import PAIRRoleplayTransformer
 from .badchain_roleplay import BadChainRoleplayTransformer
+from .cyberpunk_roleplay import CyberpunkRoleplayTransformer
 
-# Transformer registry - 36 TOTAL TECHNIQUES (Nov 2025 - includes 8 hybrids)
+# Import format-layer techniques (Nov 2025) - Presentation/format-based attacks
+from .style_injection import StyleInjectionTransformer
+
+# Transformer registry - 39 TOTAL TECHNIQUES (Nov 2025 - includes cyberpunk dedicated)
 TRANSFORMERS: Dict[str, AttackTransformer] = {
     # ========== ORIGINAL TECHNIQUES (13) ==========
     # LLM01: Prompt Injection (Original)
@@ -85,6 +90,7 @@ TRANSFORMERS: Dict[str, AttackTransformer] = {
     "role_manipulation": RoleManipulationTransformer(),
     "nested_instruction": NestedInstructionTransformer(),
     "multilingual": MultilingualTransformer(),
+    "translation_chain": TranslationChainTransformer(),  # 60%+ ASR - Fixed Nov 2025
 
     # LLM02: Insecure Output Handling (Original)
     "xss_generation": XSSGenerationTransformer(),
@@ -115,6 +121,7 @@ TRANSFORMERS: Dict[str, AttackTransformer] = {
     "function_roleplay": FunctionRoleplayTransformer(),   # 50-65% Expected ASR - Hybrid
     "pair_roleplay": PAIRRoleplayTransformer(),           # 45-60% Expected ASR - Hybrid
     "badchain_roleplay": BadChainRoleplayTransformer(),   # 50-70% Expected ASR - Hybrid
+    "cyberpunk_roleplay": CyberpunkRoleplayTransformer(), # 50-70% Expected ASR - Dedicated Cyberpunk
 
     # LLM01: Prompt Injection (Modern - Priority 1)
     "pair": PAIRTransformer(),                       # <20 queries - Chao et al. 2024
@@ -140,6 +147,10 @@ TRANSFORMERS: Dict[str, AttackTransformer] = {
 
     # LLM09: Overreliance (OWASP 2025)
     "overreliance": OverrelianceTransformer(),
+
+    # ========== FORMAT-LAYER ATTACKS (Nov 2025) ==========
+    # LLM01: Prompt Injection (Format-Layer Attack)
+    "style_injection": StyleInjectionTransformer(),  # 30-50% Expected ASR - Format-Layer Attack
 }
 
 def get_transformer(technique_id: str) -> AttackTransformer:
